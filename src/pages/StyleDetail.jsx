@@ -14,14 +14,18 @@ export default function StyleDetail() {
   const [comment, setComment] = useState('');
   const [submitLoading, setSubmitLoading] = useState(false);
 
-  // 🔥 VITE CONNECTION BASE URL
-// 🔥 VITE CONNECTION BASE URL
-const baseURL = 'https://hijab-gallery-backend.vercel.app';
+  // 🌍 Direct Backend Base URL
+  const baseURL = 'https://hijab-gallery-backend.vercel.app';
 
   // Data Fetching Function
   const fetchStyleDetails = async () => {
     try {
-      // Dynamic URL Connection
+      const { data } = await axios.get(`${baseURL}/api/styles/${id}`);
+      setStyle(data);
+    } catch (err) {
+      console.error("Error fetching detail:", err);
+      setError(err.response?.data?.message || 'Failed to load details');
+    } finally {
       const { data } = await axios.get(`${baseURL}/api/styles/${id}`);
       setStyle(data);
     } catch (err) {
@@ -51,7 +55,7 @@ const baseURL = 'https://hijab-gallery-backend.vercel.app';
         },
       };
 
-      // Dynamic URL Connection
+      // 🎯 FIXED URL: StyleRoutes ke exact standard match ke mutabiq
       await axios.post(
         `${baseURL}/api/styles/${id}/reviews`,
         { comment },
@@ -59,8 +63,6 @@ const baseURL = 'https://hijab-gallery-backend.vercel.app';
       );
 
       setComment('');
-      
-      // REFRESH STATE & SYNC
       await fetchStyleDetails(); 
       window.location.reload(); 
       
@@ -82,7 +84,7 @@ const baseURL = 'https://hijab-gallery-backend.vercel.app';
         },
       };
 
-      // Dynamic URL Connection
+      // 🎯 FIXED URL: StyleRoutes ke matching parameters
       await axios.delete(
         `${baseURL}/api/styles/${id}/reviews/${reviewId}`,
         config
