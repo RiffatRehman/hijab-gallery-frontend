@@ -15,7 +15,8 @@ export default function StyleDetail() {
   const [submitLoading, setSubmitLoading] = useState(false);
 
   // 🔥 VITE CONNECTION BASE URL
-  const baseURL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+// 🔥 VITE CONNECTION BASE URL
+const baseURL = 'https://hijab-gallery-backend.vercel.app';
 
   // Data Fetching Function
   const fetchStyleDetails = async () => {

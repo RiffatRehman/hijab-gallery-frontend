@@ -11,7 +11,8 @@ export default function Home() {
     const fetchStyles = async () => {
       try {
         // 🔥 VITE CONNECTION: Live ya local URL dynamic uthayega
-        const baseURL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+        // 🔥 VITE CONNECTION BASE URL
+const baseURL = 'https://hijab-gallery-backend.vercel.app';
         
         // 🚨 SUPER FIX: yahan se `${id}` hata diya hai taake saare styles load hon
         const { data } = await axios.get(`${baseURL}/api/styles`);

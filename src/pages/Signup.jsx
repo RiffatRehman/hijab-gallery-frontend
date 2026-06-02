@@ -20,7 +20,8 @@ export default function Signup() {
 
     try {
       // 🔥 VITE CONNECTION: Live deployment ya local development ke mutabiq automatic URL chalayega
-      const baseURL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+  // 🔥 VITE CONNECTION BASE URL
+const baseURL = 'https://hijab-gallery-backend.vercel.app';
 
       // Backend API Call (Dynamic URL ke sath)
       const { data } = await axios.post(`${baseURL}/api/users`, {
